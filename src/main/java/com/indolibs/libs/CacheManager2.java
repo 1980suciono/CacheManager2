@@ -35,7 +35,7 @@ public class CacheManager2 {
     }
 
     public void cacheData(byte[] bArr, String str) {
-        if (cacheDir == null) return;
+        if (cacheDir == null|| bArr == null || bArr.length == 0||str == null || str.isEmpty()) return;
         long length = ((long) bArr.length) + getDirSize(cacheDir);
         if (length > maxSize) {
             cleanDir(cacheDir, length - maxSize);
@@ -52,7 +52,7 @@ public class CacheManager2 {
     }
 
     public void delCacheFile(String str) {
-        if (cacheDir == null) return;
+        if (cacheDir == null||str == null || str.isEmpty()) return;
         File file = new File(cacheDir, str);
         if (file.exists()) {
             file.delete();
@@ -60,7 +60,7 @@ public class CacheManager2 {
     }
 
     public byte[] retrieveData(String str) {
-        if (cacheDir == null) return null;
+        if (cacheDir == null||str == null || str.isEmpty()) return null;
         File file = new File(cacheDir, str);
         return fileToBytes(file);
     }
@@ -159,7 +159,7 @@ public class CacheManager2 {
         return length;
     }
 
-    public void clearCaches() throws Exception {
+    public void clearCaches() {
         if (cacheDir != null && cacheDir.exists() && cacheDir.isDirectory()) {
             File[] fileArrListFiles = cacheDir.listFiles();
             if (fileArrListFiles != null && fileArrListFiles.length > 0) {
